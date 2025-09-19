@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard — Admin | Kahororo</title>
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img src="../assets/logo.png" alt=""/><span>Kahororo Admin</span></div>
+      <nav>
+        <button class="nav-link is-active" data-section="overview">Overview</button>
+        <button class="nav-link" data-section="news">News</button>
+        <button class="nav-link" data-section="announcements">Announcements</button>
+        <button class="nav-link" data-section="events">Events</button>
+        <button class="nav-link" data-section="gallery">Gallery</button>
+        <button class="nav-link" data-section="messages">Messages</button>
+        <a class="nav-link" href="login.html" id="logoutBtn">Logout</a>
+      </nav>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <button class="hamburger" id="toggleSidebar" aria-label="Toggle sidebar">☰</button>
+        <div class="spacer"></div>
+        <input class="search" id="globalSearch" placeholder="Search..." />
+        <div class="avatar" id="adminUser">A</div>
+      </header>
+      <main class="content">
+        <section id="section-overview" class="section is-active">
+          <h1>Dashboard Overview</h1>
+          <div class="cards four">
+            <div class="card stat"><div class="stat-label">Total News</div><div class="stat-value" id="statNews">0</div></div>
+            <div class="card stat"><div class="stat-label">Total Events</div><div class="stat-value" id="statEvents">0</div></div>
+            <div class="card stat"><div class="stat-label">Total Messages</div><div class="stat-value" id="statMessages">0</div></div>
+            <div class="card stat"><div class="stat-label">Upcoming Event</div><div class="stat-value" id="statUpcoming">—</div></div>
+          </div>
+        </section>
+
+        <section id="section-news" class="section">
+          <div class="section-header"><h2>News</h2><button class="btn" id="btnNewNews">New</button></div>
+          <div id="newsList" class="table"></div>
+        </section>
+
+        <section id="section-announcements" class="section">
+          <div class="section-header"><h2>Announcements</h2><button class="btn" id="btnNewAnnouncement">New</button></div>
+          <div id="annList" class="table"></div>
+        </section>
+
+        <section id="section-events" class="section">
+          <div class="section-header"><h2>Events</h2><button class="btn" id="btnNewEvent">New</button></div>
+          <div id="eventList" class="table"></div>
+        </section>
+
+        <section id="section-gallery" class="section">
+          <div class="section-header"><h2>Gallery</h2><label class="btn"><input type="file" id="galleryInput" accept="image/*" multiple hidden>Upload</label></div>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <section id="section-messages" class="section">
+          <div class="section-header"><h2>Messages</h2><button class="btn btn-secondary" id="btnExportMessages">Export CSV</button></div>
+          <div id="msgList" class="table"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+    <script src="../js/storage.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/news.js" defer></script>
+    <script src="js/announcements.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/messages.js" defer></script>
+    <script>
+      // Session guard and shell wiring
+      (function(){
+        const session = JSON.parse(localStorage.getItem('kahororo_admin_session_v1')||'null');
+        if(!session){ window.location.href = 'login.html'; return; }
+        document.getElementById('adminUser').textContent = session.email?.[0]?.toUpperCase()||'A';
+        // Sidebar nav
+        const links = document.querySelectorAll('.nav-link[data-section]');
+        links.forEach(btn=>btn.addEventListener('click',()=>{
+          links.forEach(b=>b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const id = 'section-'+btn.dataset.section;
+          document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('is-active'));
+          document.getElementById(id).classList.add('is-active');
+        }));
+        document.getElementById('toggleSidebar').addEventListener('click',()=>{
+          document.getElementById('sidebar').classList.toggle('open');
+        });
+        document.getElementById('logoutBtn').addEventListener('click',()=>{
+          localStorage.removeItem('kahororo_admin_session_v1');
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
+

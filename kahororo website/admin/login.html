@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login  | Kahororo</title>
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      .auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:2rem;background:linear-gradient(180deg,#fff,rgba(247,181,0,.1))}
+      .auth-card{width:min(100%,420px);background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.12)}
+      .auth-card header{padding:1.25rem 1.25rem 0}
+      .auth-card header h1{margin:.25rem 0 .5rem}
+      .auth-body{padding:1.25rem;display:grid;gap:.9rem}
+      .auth-actions{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+      .link{color:var(--black);text-decoration:underline dotted}
+      .brand-center{display:flex;align-items:center;gap:.6rem;justify-content:center}
+      .brand-center img{width:48px;height:48px}
+      .divider{text-align:center;color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <main class="auth-wrap">
+      <section class="auth-card" aria-labelledby="authTitle">
+        <header>
+          <div class="brand-center">
+            <img src="../assets/logo.png" alt="Kahororo Secondary School"/>
+            <strong>Kahororo Admin</strong>
+          </div>
+          <h1 id="authTitle">Sign in</h1>
+          <p class="muted">Use your administrator credentials to manage news and events.</p>
+        </header>
+        <form class="auth-body" id="loginForm" novalidate>
+          <label> Email <input name="email" type="email" required autocomplete="username"></label>
+          <label> Password <input name="password" type="password" required autocomplete="current-password"></label>
+          <div class="auth-actions">
+            <a class="link" href="forgot.html">Forgot password?</a>
+            <button class="btn" type="submit">Sign in</button>
+          </div>
+          <div class="divider">or</div>
+          <a class="btn btn-secondary" href="register.html" style="justify-content:center">Create an account</a>
+          <p id="loginStatus" class="muted" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <script src="auth.js" defer></script>
+    <script>
+      // Redirect to dashboard if already logged in
+      (function(){
+        const session = JSON.parse(localStorage.getItem('kahororo_admin_session_v1')||'null');
+        if(session){ window.location.href = 'dashboard.html'; }
+      })();
+    </script>
+  </body>
+  </html>
+
+

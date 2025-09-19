@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — Kahororo Secondary School</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" alt="Kahororo Secondary School logo" class="brand-logo" />
+          <span class="brand-text"><strong>Kahororo Secondary School</strong><small class="brand-motto">Strive for Excellence</small></span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">
+          <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <ul class="menu root" role="menubar">
+            <li role="none"><a role="menuitem" href="index.html">Home</a></li>
+            <li role="none" class="has-submenu">
+              <button role="menuitem" class="submenu-toggle" aria-haspopup="true" aria-expanded="false">About</button>
+              <ul class="submenu" role="menu">
+                <li role="none"><a role="menuitem" href="about.html#mission">Mission</a></li>
+                <li role="none"><a role="menuitem" href="about.html#vision">Vision</a></li>
+                <li role="none"><a role="menuitem" href="about.html#values">Core values</a></li>
+                <li role="none"><a role="menuitem" href="about.html#motto">Motto</a></li>
+                <li role="none"><a role="menuitem" href="about.html#song">School song</a></li>
+              </ul>
+            </li>
+            <li role="none"><a role="menuitem" href="academics.html">Academics</a></li>
+            <li role="none"><a role="menuitem" href="campus.html">Campus</a></li>
+            <li role="none"><a role="menuitem" href="testimonials.html">Testimonials</a></li>
+            <li role="none"><a role="menuitem" class="active" href="contact.html">Contact Us</a></li>
+            <li role="none"><a role="menuitem" href="admin/login.html" class="admin-link btn-login">Login</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container" style="max-width:1100px">
+      <section class="contact-wrap" aria-labelledby="contactFormHeading">
+        <div class="contact-left">
+          <h2 id="contactFormHeading">Send us a message</h2>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="field"><label for="name">Name</label><input id="name" required type="text" name="name" autocomplete="name" /></div>
+            <div class="field"><label for="email">Email</label><input id="email" required type="email" name="email" autocomplete="email" /></div>
+            <div class="field"><label for="subject">Subject</label><input id="subject" required type="text" name="subject" /></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" required name="message" rows="6"></textarea></div>
+            <button class="btn contact-send" type="submit">Send Message</button>
+            <p id="contactStatus" role="status" class="muted"></p>
+          </form>
+        </div>
+        <aside class="contact-right" aria-label="Contact details">
+          <h2>Contact us</h2>
+          <p class="muted">We're open for any suggestion or just to have a chat</p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <div><strong>Address:</strong> PO Box 198, Bukoba</div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">📞</span>
+              <div><strong>Phone:</strong> 028-2220230</div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">✉️</span>
+              <div><strong>Email:</strong> info@kahororo.sc.tz</div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">🌐</span>
+              <div><strong>Website:</strong> www.kahororo.sc.tz</div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+    <footer class="footer-classic">
+      <div class="footer-wrap">
+        <div>
+          <div class="brand">Kahororo Secondary School</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi quasi perferendis ratione perspiciatis accusantium.</p>
+        </div>
+        <div>
+          <h4>Physical Address</h4>
+          <p>PO Box 198, Bukoba<br> Tanzania</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html#admission">Admission</a></li>
+            <li><a href="about.html#vision">Vision & Mission</a></li>
+            <li><a href="campus.html#articles">Articles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p>Tel: 028-2220230<br>Email: info@kahororo.sc.tz</p>
+          <div class="socials" aria-label="Social media">
+            <a href="#" aria-label="Instagram">⌁</a>
+            <a href="#" aria-label="TikTok">♫</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="bottom container">
+        <div>© <span id="year"></span> Kahororo Secondary School</div>
+        <div>Trademark: Made by PMC student 2025</div>
+      </div>
+    </footer>
+    <script src="js/nav.js" defer></script>
+    <script src="js/contact.js" defer></script>
+    <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  </body>
+  </html>
+
+

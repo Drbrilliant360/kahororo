@@ -1,0 +1,29 @@
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:linear-gradient(180deg,#111,#1a1a1a);color:#fff;display:flex;flex-direction:column;gap:.5rem;padding:1rem 0}
+.sidebar .brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;padding:0 1rem;margin-bottom:.5rem}
+.sidebar .brand img{width:32px;height:32px}
+.sidebar .nav-link{display:block;text-align:left;width:100%;padding:.7rem 1rem;background:transparent;border:0;color:#fff;opacity:.9}
+.sidebar .nav-link.is-active{background:rgba(255,255,255,.12);opacity:1}
+.admin-main{margin-left:250px;min-height:100dvh;background:linear-gradient(180deg,#fff,rgba(247,181,0,.06))}
+.topbar{position:sticky;top:0;display:flex;align-items:center;gap:1rem;background:#fff;border-bottom:1px solid rgba(0,0,0,.06);padding:.6rem 1rem;z-index:5;box-shadow:0 10px 18px rgba(0,0,0,.06)}
+.hamburger{border:0;background:#fff}
+.search{flex:0 0 280px;max-width:50vw}
+.spacer{flex:1}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#000;display:grid;place-items:center;font-weight:700}
+.content{padding:1rem}
+.section{display:none}
+.section.is-active{display:block}
+.cards.four{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(min-width:900px){.cards.four{grid-template-columns:repeat(4,1fr)}}
+.stat .stat-label{color:var(--muted)}
+.stat .stat-value{font-size:1.8rem;font-weight:800}
+.table{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;overflow:auto;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+.table .row{display:grid;grid-template-columns:1fr auto;gap:.5rem;padding:.75rem 1rem;border-top:1px solid rgba(0,0,0,.06)}
+.table .row:first-child{border-top:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+@media(min-width:700px){.gallery-grid{grid-template-columns:repeat(6,1fr)}}
+.toast-root{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.5rem;z-index:100}
+.toast{background:#111;color:#fff;padding:.6rem .8rem;border-radius:10px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.sidebar.open{transform:translateX(0)}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:transform .25s ease}.admin-main{margin-left:0}} 
+
+

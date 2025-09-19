@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forgot password — Admin | Kahororo</title>
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>.auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:2rem;background:linear-gradient(180deg,#fff,rgba(247,181,0,.1))}.auth-card{width:min(100%,480px);background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.12)}.auth-card header{padding:1.25rem 1.25rem 0}.auth-body{padding:1.25rem;display:grid;gap:.9rem}.brand-center{display:flex;align-items:center;gap:.6rem;justify-content:center}.brand-center img{width:48px;height:48px}</style>
+  </head>
+  <body>
+    <main class="auth-wrap">
+      <section class="auth-card" aria-labelledby="title">
+        <header><div class="brand-center"><img src="../assets/logo.png" alt="Kahororo Secondary School"/><strong>Kahororo Admin</strong></div><h1 id="title">Forgot password</h1><p class="muted">Enter your account email to receive a reset link.</p></header>
+        <form class="auth-body" id="forgotForm" novalidate>
+          <label> Email <input name="email" type="email" required autocomplete="username"></label>
+          <button class="btn" type="submit">Send reset link</button>
+          <p class="muted">Remembered? <a class="link" href="login.html">Back to sign in</a></p>
+          <p id="forgotStatus" class="muted" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <script src="auth.js" defer></script>
+  </body>
+  </html>
+
+
